@@ -57,7 +57,9 @@ const resources = {
 };
 
 export const initI18n = async () => {
-  let savedLanguage = await SecureStore.getItemAsync(LANGUAGE_KEY);
+  let savedLanguage = Platform.OS === "web"
+    ? window.localStorage.getItem(LANGUAGE_KEY)
+    : await SecureStore.getItemAsync(LANGUAGE_KEY);
   
   if (!savedLanguage) {
     const locales = Localization.getLocales();

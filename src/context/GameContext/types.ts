@@ -1,4 +1,4 @@
-import { GameSettings, GameState } from "../../types/game";
+import type { GameSettings, GameState } from "@/types/game";
 
 export interface GameContextType {
   settings: GameSettings;
@@ -6,11 +6,10 @@ export interface GameContextType {
   currentGroup: number;
   groupScores: number[];
   currentWord: string;
-  currentWords: string[];
-  currentWordIndex: number;
   setSettings: (settings: GameSettings | ((prev: GameSettings) => GameSettings)) => void;
   onEndTurn: (finalScore: number) => void;
-  onWordSwipe: (direction: "left" | "right", isUndo?: boolean) => void;
+  onWordSwipe: (isLastWord: boolean) => string | null;
+  onUndoWord: () => void;
   onUpdateGroupScore: (diff: number) => void;
   onStartGame: () => void;
   onStartTurn: () => void;

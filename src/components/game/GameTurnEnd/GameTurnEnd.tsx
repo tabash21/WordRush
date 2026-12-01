@@ -12,20 +12,14 @@ export function GameTurnEnd() {
   const {
     settings,
     currentGroup,
-    currentWordIndex,
-    currentWords,
     onProceedToNextGroup,
     lastWordWinner,
   } = useGameContext();
-  const { turnScore, swipeHistory, toggleSwipe, isLastWordMode } = useTurnContext();
+  const { turnScore, swipeHistory, toggleSwipe } = useTurnContext();
   const { t } = useAppTranslation();
 
-  const { correctWords, failedWords } = getTurnSummary(
-    currentWordIndex,
-    swipeHistory,
-    currentWords,
-    isLastWordMode,
-  );
+  const { correctWords, failedWords } = getTurnSummary(swipeHistory);
+  const lastSwipe = swipeHistory[swipeHistory.length - 1];
 
   return (
     <View style={styles.container}>
@@ -48,8 +42,8 @@ export function GameTurnEnd() {
       <ScrollView style={styles.listsContainer} showsVerticalScrollIndicator={false}>
         {/* Last Word Section */}
         {settings.lastWordForAll &&
-          isLastWordMode &&
-          swipeHistory[swipeHistory.length - 1] === "right" && (
+          lastSwipe?.isLastWord &&
+          lastSwipe.direction === "right" && (
             <View style={styles.listSection}>
               <View style={styles.listHeader}>
                 <MaterialCommunityIcons name="trophy-variant" size={20} color="#FFD700" />

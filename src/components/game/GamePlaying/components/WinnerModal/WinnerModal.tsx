@@ -7,8 +7,8 @@ import { styles } from "./style";
 import { useAppTranslation } from "@/hooks/useAppTranslation";
 
 export function WinnerModal() {
-  const { settings, assignLastWordPoint } = useGameContext();
-  const { showWinnerModal, setShowWinnerModal, onTurnEnd } = useTurnContext();
+  const { settings } = useGameContext();
+  const { showWinnerModal, finishLastWord } = useTurnContext();
   const { t } = useAppTranslation();
 
   const groupCount = settings.groupCount;
@@ -17,7 +17,7 @@ export function WinnerModal() {
       visible={showWinnerModal}
       transparent
       animationType="fade"
-      onRequestClose={() => setShowWinnerModal(false)}
+      onRequestClose={() => finishLastWord(null)}
     >
       <View style={styles.modalOverlay}>
         <View style={styles.modalContent}>
@@ -34,11 +34,7 @@ export function WinnerModal() {
             {Array.from({ length: groupCount }).map((_, i) => (
               <TouchableOpacity
                 key={i}
-                onPress={() => {
-                  assignLastWordPoint(i);
-                  setShowWinnerModal(false);
-                  onTurnEnd();
-                }}
+                onPress={() => finishLastWord(i)}
                 style={styles.winnerBtn}
               >
                 <ThemedText style={styles.winnerBtnText}>{t("playing.team", { number: i + 1 })}</ThemedText>
@@ -47,11 +43,7 @@ export function WinnerModal() {
           </View>
 
           <TouchableOpacity
-            onPress={() => {
-              assignLastWordPoint(null);
-              setShowWinnerModal(false);
-              onTurnEnd();
-            }}
+            onPress={() => finishLastWord(null)}
             style={styles.noWinnerBtn}
           >
             <ThemedText style={styles.noWinnerBtnText}>{t("playing.no_one")}</ThemedText>

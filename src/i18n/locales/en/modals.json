@@ -1,7 +1,7 @@
 {
   "exit": {
     "title": "Quit Game?",
-    "message": "Are you sure you want to quit the current game? All progress and scores will be lost.",
+    "message": "Team scores will reset. Your place in the word deck is saved.",
     "confirm": "QUIT ANYWAY",
     "cancel": "CANCEL"
   }

@@ -11,7 +11,11 @@ export const useAppTranslation = () => {
 
   const setLanguage = useCallback(async (lang: string) => {
     await i18n.changeLanguage(lang);
-    await SecureStore.setItemAsync(LANGUAGE_KEY, lang);
+    if (Platform.OS === "web") {
+      window.localStorage.setItem(LANGUAGE_KEY, lang);
+    } else {
+      await SecureStore.setItemAsync(LANGUAGE_KEY, lang);
+    }
 
     // Handle RTL
     const isRTL = i18n.dir() === "rtl";

@@ -1,17 +1,20 @@
-import { ReactNode } from "react";
-import { Animated } from "react-native";
-import { GameState } from "../../types/game";
+import type { Animated, GestureResponderHandlers } from "react-native";
+
+export interface TurnSwipe {
+  word: string;
+  direction: "left" | "right";
+  isLastWord: boolean;
+}
 
 export interface TurnContextType {
   timeLeft: number;
   turnScore: number;
-  swipeHistory: ("left" | "right")[];
+  swipeHistory: readonly TurnSwipe[];
   pan: Animated.ValueXY;
-  panResponderHandlers: any;
+  panResponderHandlers: GestureResponderHandlers;
   undoSwipe: () => void;
   toggleSwipe: (index: number) => void;
   isLastWordMode: boolean;
-  onTurnEnd: () => void;
   showWinnerModal: boolean;
-  setShowWinnerModal: (show: boolean) => void;
+  finishLastWord: (groupIndex: number | null) => void;
 }

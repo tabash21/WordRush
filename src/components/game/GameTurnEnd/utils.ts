@@ -1,28 +1,12 @@
-export interface WordEntry {
-  originalIndex: number;
-  word: string;
-  swipe: "left" | "right";
-}
+import type { TurnSwipe } from "@/context/TurnContext/types";
 
-export const getTurnSummary = (
-  currentWordIndex: number,
-  swipeHistory: ("left" | "right")[],
-  currentWords: string[],
-  isLastWordMode: boolean,
-) => {
-  const startIndex = currentWordIndex - swipeHistory.length;
+export const getTurnSummary = (swipeHistory: readonly TurnSwipe[]) => {
+  const displayEntries = swipeHistory
+    .map((swipe, originalIndex) => ({ ...swipe, originalIndex }))
+    .filter((swipe) => !swipe.isLastWord);
 
-  const wordEntries: WordEntry[] = swipeHistory.map((swipe, i) => ({
-    originalIndex: i,
-    word: currentWords[startIndex + i],
-    swipe,
-  }));
-
-  // Exclude the last word from the main list if it was a "Last Word" swipe
-  const displayEntries = isLastWordMode ? wordEntries.slice(0, -1) : wordEntries;
-
-  const correctWords = displayEntries.filter((e) => e.swipe === "right");
-  const failedWords = displayEntries.filter((e) => e.swipe === "left");
+  const correctWords = displayEntries.filter((swipe) => swipe.direction === "right");
+  const failedWords = displayEntries.filter((swipe) => swipe.direction === "left");
 
   return { correctWords, failedWords };
 };

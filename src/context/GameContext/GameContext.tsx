@@ -1,24 +1,25 @@
 import { createContext, ReactNode, useContext, useState } from "react";
-import { GameSettings, GameState, Language } from "../../types/game";
+import { GameSettings, GameState } from "@/types/game";
 import { DEFAULT_GAME_SETTINGS } from "./constants";
 import { GameContextType } from "./types";
+import { useWordDeck } from "./wordDeck/useWordDeck";
 
 export const GameContext = createContext<GameContextType | undefined>(
   undefined,
 );
 
-export function useGameContext() {
+export const useGameContext = () => {
   const context = useContext(GameContext);
   if (!context)
     throw new Error("useGameContext must be used within GameContext.Provider");
   return context;
-}
+};
 
 interface GameProviderProps {
   children: ReactNode;
 }
 
-export function GameProvider({ children }: GameProviderProps) {
+export const GameProvider = ({ children }: GameProviderProps) => {
   const [settings, setSettings] = useState<GameSettings>(DEFAULT_GAME_SETTINGS);
 
   const [gameState, setGameState] = useState<GameState>(GameState.Setup);
@@ -27,17 +28,11 @@ export function GameProvider({ children }: GameProviderProps) {
   const [lastWordWinner, setLastWordWinner] = useState<number | null>(null);
   const [isQuitModalVisible, setIsQuitModalVisible] = useState(false);
 
-  const [currentWords, setCurrentWords] = useState<string[]>([]);
-  const [currentWordIndex, setCurrentWordIndex] = useState(0);
+  const { currentWord, openDeck, startDeckTurn, finishDeckTurn, swipeWord, undoWord, closeDeck } =
+    useWordDeck();
 
   const startGame = () => {
-    const data =
-      settings.language === Language.English
-        ? require("@/constants/wordBanks/eng.json")
-        : require("@/constants/wordBanks/heb.json");
-    let words = [...data.words].sort(() => Math.random() - 0.5);
-    setCurrentWords(words);
-    setCurrentWordIndex(0);
+    if (!openDeck(settings.language)) return;
     setGroupScores(new Array(settings.groupCount).fill(0));
     setCurrentGroup(0);
     setLastWordWinner(null);
@@ -45,24 +40,17 @@ export function GameProvider({ children }: GameProviderProps) {
   };
 
   const startTurn = () => {
-    setGameState(GameState.Playing);
+    if (startDeckTurn()) setGameState(GameState.Playing);
   };
 
   const endTurn = (finalScore: number) => {
+    if (!finishDeckTurn()) return;
     setGameState(GameState.TurnEnd);
     setGroupScores((prev) => {
       const newScores = [...prev];
       newScores[currentGroup] += finalScore;
       return newScores;
     });
-  };
-
-  const handleWordSwipe = (direction: "left" | "right", isUndo?: boolean) => {
-    if (isUndo) {
-      setCurrentWordIndex((idx) => idx - 1);
-    } else {
-      setCurrentWordIndex((idx) => idx + 1);
-    }
   };
 
   const proceedToNextGroup = () => {
@@ -78,6 +66,7 @@ export function GameProvider({ children }: GameProviderProps) {
   };
 
   const returnToSetup = () => {
+    closeDeck();
     setGameState(GameState.Setup);
     setIsQuitModalVisible(false);
   };
@@ -101,11 +90,6 @@ export function GameProvider({ children }: GameProviderProps) {
     });
   };
 
-  const currentWord =
-    currentWordIndex < currentWords.length
-      ? currentWords[currentWordIndex]
-      : "No more words!";
-
   const value: GameContextType = {
     settings,
     setSettings,
@@ -113,11 +97,10 @@ export function GameProvider({ children }: GameProviderProps) {
     currentGroup,
     groupScores,
     currentWord,
-    currentWords,
-    currentWordIndex,
     onStartTurn: startTurn,
     onEndTurn: endTurn,
-    onWordSwipe: handleWordSwipe,
+    onWordSwipe: swipeWord,
+    onUndoWord: undoWord,
     onUpdateGroupScore: updateGroupScore,
     onProceedToNextGroup: proceedToNextGroup,
     onReturnToSetup: returnToSetup,
@@ -129,4 +112,4 @@ export function GameProvider({ children }: GameProviderProps) {
   };
 
   return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
-}
+};
