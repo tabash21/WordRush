@@ -1,0 +1,13 @@
+# Alias research for WordRush
+
+## What the publishers document
+
+- Tactic's English Original rules describe a mix of nouns, verbs, adjectives, compounds, and short phrases at varying difficulty. Players give clues using synonyms, opposites, and other wording. The target, its parts, and words with the same stem are restricted. [Tactic's English Original rules](https://alias.eu/wp-content/uploads/2021/11/Alias_Original_rules_US-UK_20.pdf)
+- Hakubia's Hebrew Original rules also describe a mix of word types and difficulty and restrict clues that share the target's root. Its product page gives definitions and examples as ways to clue words under time pressure. [Hakubia's Hebrew Original rules](https://www.hakubia.com/wp-content/uploads/2021/01/%D7%90%D7%9C%D7%99%D7%90%D7%A1.pdf) · [Hebrew Original product page](https://www.hakubia.com/catalog/%D7%90%D7%9C%D7%99%D7%90%D7%A1/)
+- Hakubia's edition guide shows how vocabulary can be adapted to a different audience. Its Israel edition makes room for locally familiar expressions and slang. Tactic describes refreshing its word lists to keep them current and locally relevant. The sources reviewed give no detailed selection formula or target mix for the Original decks. [Hakubia's edition guide](https://www.hakubia.com/%D7%90%D7%99%D7%96%D7%94-%D7%90%D7%9C%D7%99%D7%90%D7%A1-%D7%9E%D7%AA%D7%90%D7%99%D7%9D-%D7%9C%D7%99%D7%99/) · [Tactic on refreshing Alias vocabulary](https://alias.eu/about-alias/new-words/)
+
+## Implications for WordRush
+
+- Use WordRush's in-app rules when reviewing a word. Look for two quick clues from different angles, such as a definition and a situation, that avoid the answer, its parts, its root or stem, and direct translations. If several answers fit both clues equally well, revise or drop the candidate. [English WordRush rules](../src/i18n/locales/en/rules.json) · [Hebrew WordRush rules](../src/i18n/locales/he/rules.json)
+- Generate original candidates around everyday domains such as errands, leisure, work, and relationships. Mix familiar concrete targets with actions, descriptions, and short established expressions. A harder word should still be recognizable once guessed.
+- Review each language on its own terms. In English, subtitle frequency and the number of different films a word occurs in can help assess familiarity if it is unclear. In Hebrew, favor idiomatic modern usage and use standard unpointed spelling. When a loanword is common in speech, check the spelling players are likely to recognize. [Ghent University's SUBTLEX-US overview](https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus/overview.htm) · [Academy of the Hebrew Language spelling rules](https://hebrew-academy.org.il/wp-content/uploads/Klaley-Ktiv-Male.pdf)
