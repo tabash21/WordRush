@@ -1,8 +1,11 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet, type TextStyle } from "react-native";
 
 export const styles = StyleSheet.create({
   container: {
-    direction: "ltr",
+    ...Platform.select<TextStyle>({
+      web: { writingDirection: "ltr" },
+      default: { direction: "ltr" },
+    }),
     flexDirection: "row",
     justifyContent: "space-between",
     width: "100%",

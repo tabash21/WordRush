@@ -1,12 +1,13 @@
-import { StyleSheet, View, TouchableOpacity } from "react-native";
+import { Platform, ScrollView, StyleSheet, View, TouchableOpacity } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 import { ThemedText } from "@/components/common/themed-text";
 import { ThemedView } from "@/components/common/themed-view";
+import { BeatBlitzRecommendation } from "@/components/settings/BeatBlitzRecommendation";
 import { useAppTranslation } from "@/hooks/useAppTranslation";
 import { Language } from "@/types/game";
 
-export default function SettingsScreen() {
+const SettingsScreen = () => {
   const { t, i18n, setLanguage } = useAppTranslation();
   const currentLang = i18n.language;
 
@@ -17,49 +18,56 @@ export default function SettingsScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      <View style={styles.header}>
-        <Ionicons name="settings-outline" size={32} color="#e74c3c" />
-        <ThemedText type="title" style={styles.title}>
-          {t("common.settings")}
-        </ThemedText>
-      </View>
-
-      <View style={styles.section}>
-        <View style={styles.sectionHeader}>
-          <Ionicons name="language-outline" size={24} color="#e74c3c" />
-          <ThemedText style={styles.sectionTitle}>{t("common.language")}</ThemedText>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.header}>
+          <Ionicons name="settings-outline" size={32} color="#e74c3c" />
+          <ThemedText type="title" style={styles.title}>
+            {t("common.settings")}
+          </ThemedText>
         </View>
 
-        <View style={styles.langList}>
-          {languages.map((lang) => (
-            <TouchableOpacity
-              key={lang.id}
-              style={[
-                styles.langItem,
-                currentLang === lang.id && styles.activeLangItem,
-              ]}
-              onPress={() => setLanguage(lang.id)}
-            >
-              <View style={styles.langInfo}>
-                <ThemedText style={styles.flag}>{lang.flag}</ThemedText>
-                <ThemedText style={[styles.langLabel, currentLang === lang.id && styles.activeLangLabel]}>
-                  {lang.label}
-                </ThemedText>
-              </View>
-              {currentLang === lang.id && (
-                <Ionicons name="checkmark-circle" size={24} color="#e74c3c" />
-              )}
-            </TouchableOpacity>
-          ))}
+        <View style={styles.section}>
+          <View style={styles.sectionHeader}>
+            <Ionicons name="language-outline" size={24} color="#e74c3c" />
+            <ThemedText style={styles.sectionTitle}>{t("common.language")}</ThemedText>
+          </View>
+
+          <View style={styles.langList}>
+            {languages.map((lang) => (
+              <TouchableOpacity
+                key={lang.id}
+                style={[
+                  styles.langItem,
+                  currentLang === lang.id && styles.activeLangItem,
+                ]}
+                onPress={() => setLanguage(lang.id)}
+              >
+                <View style={styles.langInfo}>
+                  <ThemedText style={styles.flag}>{lang.flag}</ThemedText>
+                  <ThemedText style={[styles.langLabel, currentLang === lang.id && styles.activeLangLabel]}>
+                    {lang.label}
+                  </ThemedText>
+                </View>
+                {currentLang === lang.id && (
+                  <Ionicons name="checkmark-circle" size={24} color="#e74c3c" />
+                )}
+              </TouchableOpacity>
+            ))}
+          </View>
         </View>
-      </View>
+        {Platform.OS === "android" && <BeatBlitzRecommendation />}
+      </ScrollView>
     </ThemedView>
   );
-}
+};
+
+export default SettingsScreen;
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+  },
+  content: {
     padding: 20,
     paddingTop: 60,
   },

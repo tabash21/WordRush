@@ -1,4 +1,12 @@
-import { createContext, ReactNode, useContext, useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Animated, PanResponder } from "react-native";
 import { GameState } from "@/types/game";
 import { useGameContext } from "../GameContext";
@@ -16,14 +24,14 @@ export const TurnProvider = ({ children }: TurnProviderProps) => {
   } = useGameContext();
   const { roundTimer, lastWordForAll } = settings;
   const [turnScore, setTurnScore] = useState(0);
-  const [timeLeft, setTimeLeft] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(roundTimer);
   const [isLastWordMode, setIsLastWordMode] = useState(false);
   const [showWinnerModal, setShowWinnerModal] = useState(false);
   const [swipeHistory, setSwipeHistory] = useState<readonly TurnSwipe[]>([]);
   const turnScoreRef = useRef(0);
   const swipeHistoryRef = useRef(swipeHistory);
-  const turnStatus = useRef<"playing" | "lastWord" | "winner" | "finished">("finished");
-  const pan = useRef(new Animated.ValueXY()).current;
+  const turnStatus = useRef<"playing" | "lastWord" | "winner" | "finished">("playing");
+  const [pan] = useState(() => new Animated.ValueXY());
 
   const updateScore = (difference: number) => {
     turnScoreRef.current += difference;
@@ -40,7 +48,6 @@ export const TurnProvider = ({ children }: TurnProviderProps) => {
     onEndTurn(turnScoreRef.current);
   };
   const finishTurnRef = useRef(finishTurn);
-  finishTurnRef.current = finishTurn;
 
   const handleSwipe = (direction: TurnSwipe["direction"]) => {
     pan.setValue({ x: 0, y: 0 });
@@ -64,9 +71,14 @@ export const TurnProvider = ({ children }: TurnProviderProps) => {
   };
 
   const handleSwipeRef = useRef(handleSwipe);
-  handleSwipeRef.current = handleSwipe;
-  const panResponderHandlers = useRef(
-    PanResponder.create({
+  useLayoutEffect(() => {
+    finishTurnRef.current = finishTurn;
+    handleSwipeRef.current = handleSwipe;
+  });
+
+  const [panResponderHandlers] = useState(
+    // eslint-disable-next-line react-hooks/refs -- The release handler reads the ref after a gesture ends.
+    () => PanResponder.create({
       onMoveShouldSetPanResponder: () => true,
       onPanResponderMove: Animated.event([null, { dx: pan.x, dy: pan.y }], {
         useNativeDriver: false,
@@ -76,21 +88,8 @@ export const TurnProvider = ({ children }: TurnProviderProps) => {
         else if (gestureState.dx < -100) handleSwipeRef.current("left");
         else Animated.spring(pan, { toValue: { x: 0, y: 0 }, useNativeDriver: false }).start();
       },
-    }),
-  ).current.panHandlers;
-
-  useEffect(() => {
-    if (gameState !== GameState.Ready) return;
-    turnStatus.current = "playing";
-    turnScoreRef.current = 0;
-    swipeHistoryRef.current = [];
-    setTurnScore(0);
-    setTimeLeft(roundTimer);
-    setSwipeHistory(swipeHistoryRef.current);
-    pan.setValue({ x: 0, y: 0 });
-    setIsLastWordMode(false);
-    setShowWinnerModal(false);
-  }, [gameState, roundTimer, pan]);
+    }).panHandlers,
+  );
 
   useEffect(() => {
     if (gameState !== GameState.Playing || timeLeft <= 0) return;

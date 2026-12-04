@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Animated, TouchableOpacity, View } from "react-native";
 
 import { ThemedText } from "@/components/common/themed-text";
@@ -6,10 +6,10 @@ import { useAppTranslation } from "@/hooks/useAppTranslation";
 import { useTurnContext } from "../../../../../context/TurnContext";
 import { styles } from "./style";
 
-export function ActionFooter() {
+export const ActionFooter = () => {
   const { isLastWordMode, undoSwipe, swipeHistory } = useTurnContext();
   const { t } = useAppTranslation();
-  const hintPulse = useRef(new Animated.Value(0.4)).current;
+  const [hintPulse] = useState(() => new Animated.Value(0.4));
 
   const canUndo = swipeHistory.length > 0;
 
@@ -30,7 +30,7 @@ export function ActionFooter() {
         ]),
       ).start();
     }
-  }, [canUndo]);
+  }, [canUndo, hintPulse]);
 
   return (
     <View style={styles.container}>
@@ -56,4 +56,4 @@ export function ActionFooter() {
       )}
     </View>
   );
-}
+};

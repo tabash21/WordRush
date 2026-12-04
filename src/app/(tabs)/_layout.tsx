@@ -1,4 +1,4 @@
-import { Tabs } from "expo-router";
+import { Tabs } from "expo-router/js-tabs";
 import React from "react";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -19,7 +19,7 @@ function TabNavigator() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[(colorScheme as "light" | "dark") ?? "light"].tint,
+        tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
         headerShown: false,
         tabBarButton: HapticTab,
       }}
@@ -61,7 +61,7 @@ function TabNavigator() {
         options={{
           title: t("tabs.settings"),
           tabBarIcon: ({ color }) => (
-            <Ionicons size={28} name="settings-sharp" color={color} />
+            <Ionicons size={28} name="settings-sharp" style={{ color }} />
           ),
         }}
         listeners={{

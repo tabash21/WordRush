@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Animated } from "react-native";
 
 import { useGameContext } from "@/context/GameContext";
@@ -9,21 +9,21 @@ interface ProgressBarProps {
   topInset: number;
 }
 
-export function ProgressBar({ topInset }: ProgressBarProps) {
+export const ProgressBar = ({ topInset }: ProgressBarProps) => {
   const { settings } = useGameContext();
   const { timeLeft } = useTurnContext();
 
   const roundTimer = settings.roundTimer;
   const timePassedPercentage = ((roundTimer - timeLeft) / roundTimer) * 100;
-  const progressAnim = useRef(new Animated.Value(timePassedPercentage)).current;
+  const [progressAnim] = useState(() => new Animated.Value(timePassedPercentage));
 
   useEffect(() => {
     Animated.timing(progressAnim, {
-      toValue: ((roundTimer - timeLeft) / roundTimer) * 100,
+      toValue: timePassedPercentage,
       duration: 1000,
       useNativeDriver: false,
     }).start();
-  }, [timeLeft, roundTimer]);
+  }, [progressAnim, timePassedPercentage]);
 
   const progressWidth = progressAnim.interpolate({
     inputRange: [0, 100],
@@ -42,4 +42,4 @@ export function ProgressBar({ topInset }: ProgressBarProps) {
       />
     </Animated.View>
   );
-}
+};

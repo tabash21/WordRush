@@ -9,12 +9,12 @@ import { styles } from "./style";
 import { TurnProvider } from "@/context/TurnContext";
 import { ThemedView } from "@/components/common/themed-view";
 
-export function Game() {
-  const { gameState } = useGameContext();
+export const Game = () => {
+  const { currentGroup, gameState } = useGameContext();
 
   return (
     <ThemedView style={styles.gameContainer}>
-      <TurnProvider>
+      <TurnProvider key={currentGroup}>
         <View style={styles.container}>
           {gameState === GameState.Ready && <GameReady />}
 
@@ -27,4 +27,4 @@ export function Game() {
       </TurnProvider>
     </ThemedView>
   );
-}
+};
