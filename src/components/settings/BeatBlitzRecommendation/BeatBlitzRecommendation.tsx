@@ -1,4 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
+import { Image } from "expo-image";
 import { Alert, Linking, TouchableOpacity, useWindowDimensions, View } from "react-native";
 
 import { ThemedText } from "@/components/common/themed-text";
@@ -13,6 +14,7 @@ export const BeatBlitzRecommendation = () => {
   const { t } = useAppTranslation();
   const { width, height } = useWindowDimensions();
   const styles = createStyles(width, height);
+  const subtitle = t("common.beat_blitz_subtitle");
   const downloadLabel = t("common.download_on_google_play");
 
   const openStoreListing = async () => {
@@ -30,13 +32,19 @@ export const BeatBlitzRecommendation = () => {
       </ThemedText>
       <TouchableOpacity
         accessibilityRole="link"
-        accessibilityLabel={`${beatBlitzName}, ${downloadLabel}`}
+        accessibilityLabel={`${beatBlitzName}, ${subtitle}, ${downloadLabel}`}
         onPress={openStoreListing}
         style={styles.link}
       >
-        <Ionicons name="musical-notes-outline" color={accentColor} style={styles.icon} />
+        <Image
+          source={require("@/assets/images/beat-blitz.png")}
+          style={styles.artwork}
+          contentFit="contain"
+          accessible={false}
+        />
         <View style={styles.linkCopy}>
           <ThemedText style={styles.appName}>{beatBlitzName}</ThemedText>
+          <ThemedText style={styles.subtitle}>{subtitle}</ThemedText>
           <ThemedText style={styles.downloadLabel}>{downloadLabel}</ThemedText>
         </View>
         <Ionicons name="open-outline" color={accentColor} style={styles.icon} />

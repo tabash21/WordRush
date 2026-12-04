@@ -28,6 +28,11 @@ export const createStyles = (width: number, height: number) => StyleSheet.create
     borderRadius: wp(12, width),
     backgroundColor: "rgba(127, 127, 127, 0.1)",
   },
+  artwork: {
+    width: wp(64, width),
+    aspectRatio: 1,
+    borderRadius: wp(10, width),
+  },
   linkCopy: {
     flex: 1,
     alignItems: "flex-start",
@@ -36,6 +41,11 @@ export const createStyles = (width: number, height: number) => StyleSheet.create
     fontSize: fp(16, width),
     lineHeight: fp(24, width),
     fontWeight: "600",
+  },
+  subtitle: {
+    fontSize: fp(14, width),
+    lineHeight: fp(20, width),
+    opacity: 0.8,
   },
   downloadLabel: {
     fontSize: fp(14, width),
