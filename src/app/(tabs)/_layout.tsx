@@ -2,6 +2,7 @@ import { Tabs } from "expo-router/js-tabs";
 import React from "react";
 import { Ionicons } from "@expo/vector-icons";
 
+import { AndroidBackConfirmation } from "@/components/AndroidBackConfirmation";
 import { HapticTab } from "@/components/common/haptic-tab";
 import { IconSymbol } from "@/components/common/icon-symbol";
 import { QuitGameModal } from "@/components/QuitGameModal/QuitGameModal";
@@ -80,6 +81,7 @@ function TabNavigator() {
 export default function TabLayout() {
   return (
     <GameProvider>
+      <AndroidBackConfirmation />
       <QuitGameModal />
       <TabNavigator />
     </GameProvider>

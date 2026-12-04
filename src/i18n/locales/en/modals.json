@@ -4,5 +4,10 @@
     "message": "Team scores will reset. Your place in the word deck is saved.",
     "confirm": "QUIT ANYWAY",
     "cancel": "CANCEL"
+  },
+  "exit_app": {
+    "title": "Exit App?",
+    "message": "Are you sure you want to exit the app?",
+    "confirm": "EXIT APP"
   }
 }
